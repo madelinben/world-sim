@@ -6,8 +6,17 @@ export function getAssetPath(path: string): string {
   // Remove leading slash if present
   const cleanPath = path.startsWith('/') ? path.slice(1) : path;
 
-  // Use Next.js environment or detect GitHub Pages
-  const basePath = process.env.NODE_ENV === 'production' ? '/world-sim' : '';
+  // Only add basePath when running on GitHub Pages (detected by hostname or pathname)
+  if (typeof window !== 'undefined') {
+    const isGitHubPages =
+      window.location.hostname === 'madelinben.github.io' ||
+      window.location.pathname.startsWith('/world-sim/');
 
-  return `${basePath}/${cleanPath}`;
+    if (isGitHubPages) {
+      return `/world-sim/${cleanPath}`;
+    }
+  }
+
+  // In development or other environments, use normal path
+  return `/${cleanPath}`;
 }
