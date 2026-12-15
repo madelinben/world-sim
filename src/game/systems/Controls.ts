@@ -113,6 +113,22 @@ export class Controls {
         });
     }
 
+    /**
+     * Presses or releases an action from an on-screen control. It sets the same state as the matching key,
+     * so movement, interact, attack and inventory need no other change.
+     */
+    public setVirtual(action: string, down: boolean): void {
+        if (down) {
+            if (!this.keyState[action]) this.justPressed[action] = true;
+            this.keyState[action] = true;
+            this.keys.add(action);
+        } else {
+            this.keyState[action] = false;
+            this.keys.delete(action);
+            this.justPressed[action] = false;
+        }
+    }
+
     public update(): void {
         // Don't reset justPressed here - it should be reset after actions are processed
         // Reset drag delta after each frame (no logging)

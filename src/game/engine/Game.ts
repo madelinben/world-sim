@@ -1,3 +1,4 @@
+import { TouchControls } from '../ui/TouchControls';
 import type { GameState, PlayerState, VillageStructure, POILike, NPCLike, Tile } from './types';
 import { GameLoop } from './GameLoop';
 import { Controls } from '~/game/systems/Controls';
@@ -52,12 +53,14 @@ export class Game {
     private lightingSystem!: LightingSystem;
 
     private canvas: HTMLCanvasElement;
+    private touchControls: TouchControls;
     private player!: PlayerEntity;
     private portalDiscoveryShown = false; // Track if portal discovery message was shown
 
     constructor(canvas: HTMLCanvasElement, seed?: string, playerName?: string) {
         this.canvas = canvas;
         this.controls = new Controls(canvas);
+        this.touchControls = new TouchControls(this.controls);
         this.initializeGame(seed, playerName);
     }
 
@@ -150,6 +153,7 @@ export class Game {
 
     public stop(): void {
         this.gameLoop.stop();
+        this.touchControls.destroy();
     }
 
     public update(deltaTime: number): void {
